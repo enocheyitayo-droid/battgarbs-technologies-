@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+  Palette A — "Ink & Amber" (default): warm cream, deep navy ink, amber accent.
+  Palette B — "Graphite & Cobalt": set data-palette="cobalt" on <html> in layout.tsx.
+*/
+:root {
+  --cream: #f5f1e8;
+  --paper: #fbf9f4;
+  --ink: #0f1a2b;
+  --ink-soft: #4a5568;
+  --line: #ded8cb;
+  --accent: #e3892b;
+  --accent-deep: #c46f14;
+  --on-accent: #0f1a2b;
+}
+
+[data-palette="cobalt"] {
+  --cream: #f3f2ee;
+  --paper: #fafaf8;
+  --ink: #16181d;
+  --ink-soft: #545b66;
+  --line: #dcdad3;
+  --accent: #2f5bff;
+  --accent-deep: #1f43d6;
+  --on-accent: #ffffff;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft;
+  }
+  .display {
+    @apply font-sans font-semibold tracking-[-0.035em] leading-[0.98];
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+}
