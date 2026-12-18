@@ -29,8 +29,11 @@ Switch by changing `data-palette` on `<html>` in `src/app/layout.tsx` to `"cobal
 ## Structure
 
 - `src/components/Header.tsx` — fixed pill nav with mobile menu
-- `src/components/HeroGraphic.tsx` — animated parent → subsidiary network diagram
 - `src/components/sections.tsx` — Hero, About, Portfolio, Stats / Why us, CTA band
-- `src/components/Sphere.tsx` — dotted sphere for the CTA band
-- `src/components/Footer.tsx` — footer with network-horizon graphic
+- `src/components/LoopVideo.tsx` — muted looping background video (plays only on screen, poster for reduced motion)
+- `src/components/Footer.tsx` — footer card over the dunes loop
 - `src/components/Reveal.tsx` — on-scroll fade + slide reveal
+
+## Motion assets
+
+`public/media/` holds the hero, sphere and dunes loops (`.webm` + `.mp4`) with `.jpg` posters. They were generated with Higgsfield and encoded as forward-then-reverse loops so they repeat seamlessly.

@@ -1,7 +1,6 @@
 import { about, company, cta, hero, portfolio, stats, type Venture } from "@/content/site";
 import { Reveal } from "./Reveal";
-import { HeroGraphic } from "./HeroGraphic";
-import { Sphere } from "./Sphere";
+import { LoopVideo } from "./LoopVideo";
 import { Arrow } from "./Header";
 
 function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -25,57 +24,94 @@ function Lines({ lines }: { lines: string[] }) {
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-28 sm:pt-32">
-      <div className="container-x">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
-          <div>
-            <Reveal>
-              <Eyebrow className="leading-[1.7]">
-                {hero.eyebrow.map((e) => (
-                  <span key={e} className="block">
-                    {e}
-                  </span>
-                ))}
-              </Eyebrow>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="display mt-6 text-[2.9rem] sm:text-6xl lg:text-[5.1rem]">
-                <Lines lines={hero.title} />
-              </h1>
-            </Reveal>
-            <Reveal delay={0.16}>
-              <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-ink-soft sm:text-base">{hero.lead}</p>
-            </Reveal>
-            <Reveal delay={0.24} className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a
-                href={hero.primaryCta.href}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-on-accent shadow-[0_10px_30px_-12px_var(--accent)] transition-all hover:-translate-y-0.5 hover:bg-accent-deep"
-              >
-                {hero.primaryCta.label}
-                <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                  →
-                </span>
-              </a>
-              <a
-                href={hero.secondaryCta.href}
-                className="border-b border-ink/40 pb-0.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent-deep"
-              >
-                {hero.secondaryCta.label}
-              </a>
-            </Reveal>
-          </div>
+      {/* Motion visual: bleeds to the right edge like an editorial cover */}
+      <Reveal
+        delay={0.15}
+        y={0}
+        className="pointer-events-none relative mx-auto -mb-4 aspect-[16/9] w-full max-w-none lg:absolute lg:top-28 lg:right-[-5%] lg:mb-0 lg:w-[66%] lg:translate-x-0"
+      >
+        <LoopVideo
+          name="hero"
+          eager
+          className="h-full w-full object-cover brightness-[1.07] saturate-[1.05]"
+          style={{
+            maskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, transparent 98%)",
+            WebkitMaskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, transparent 98%)",
+          }}
+        />
+        <HeroAnnotations />
+      </Reveal>
 
-          <Reveal delay={0.1} y={16} className="relative -mx-2 sm:mx-0">
-            <HeroGraphic />
+      <div className="container-x relative">
+        <div className="max-w-xl lg:min-h-[34rem]">
+          <Reveal>
+            <Eyebrow className="leading-[1.7]">
+              {hero.eyebrow.map((e) => (
+                <span key={e} className="block">
+                  {e}
+                </span>
+              ))}
+            </Eyebrow>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h1 className="display mt-6 text-[2.9rem] sm:text-6xl lg:text-[5.1rem]">
+              <Lines lines={hero.title} />
+            </h1>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="mt-6 max-w-md font-mono text-[13px] leading-[1.75] text-ink-soft">{hero.lead}</p>
+          </Reveal>
+          <Reveal delay={0.24} className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a
+              href={hero.primaryCta.href}
+              className="group inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-on-accent transition-all hover:-translate-y-0.5 hover:bg-accent-deep"
+            >
+              {hero.primaryCta.label}
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </a>
+            <a
+              href={hero.secondaryCta.href}
+              className="border-b border-ink/40 pb-0.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent-deep"
+            >
+              {hero.secondaryCta.label}
+            </a>
           </Reveal>
         </div>
 
-        <Reveal delay={0.3} className="mt-12 flex items-center gap-6 border-t border-line pt-5 pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">
-          <span className="shrink-0">{company.legalName}</span>
-          <span className="hidden h-px flex-1 bg-line sm:block" />
+        <Reveal delay={0.3} className="mt-12 flex items-center gap-6 pt-5 pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">
+          <span className="shrink-0">01 / 03</span>
+          <span className="hidden h-px w-56 bg-ink/25 sm:block" />
           <span className="ml-auto hidden shrink-0 sm:block">{hero.tags.join("  /  ")}</span>
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function HeroAnnotations() {
+  const ticks = [
+    { left: "34%", label: "Governance", h: "h-16" },
+    { left: "55%", label: "Strategy", h: "h-24" },
+    { left: "76%", label: "Ventures", h: "h-12" },
+  ];
+  return (
+    <div className="absolute inset-0 hidden font-mono text-[10px] text-ink sm:block">
+      {ticks.map((t) => (
+        <div key={t.label} className="absolute top-[-4%] flex -translate-x-1/2 flex-col items-center" style={{ left: t.left }}>
+          <span className="tracking-[0.08em]">{t.label}</span>
+          <span className={`mt-2 w-px bg-ink ${t.h}`} />
+          <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+        </div>
+      ))}
+      <ul className="absolute right-[12%] bottom-[12%] uppercase leading-[1.6] tracking-[0.12em] text-ink-soft">
+        <li>Parent company</li>
+        <li>Financial intelligence</li>
+        <li>Bridal atelier</li>
+        <li>Long-term value</li>
+      </ul>
+    </div>
   );
 }
 
@@ -333,14 +369,29 @@ export function Stats() {
 export function CtaBand() {
   return (
     <section id="contact" className="px-3 sm:px-5">
-      <Reveal className="relative mx-auto max-w-[88rem] overflow-hidden rounded-[2rem] bg-accent text-on-accent">
-        <div className="relative grid items-center gap-6 px-6 py-14 sm:px-12 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:px-16 lg:py-20">
+      <Reveal
+        className="relative mx-auto max-w-[88rem] overflow-hidden rounded-[2rem] text-[#140d05]"
+        style={{ background: "linear-gradient(180deg, #ce7929 0%, #d8832e 50%, #eca13d 100%)" }}
+      >
+        {/* Sphere loop: square video pinned right, edges feathered into the band */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden aspect-square lg:block">
+          <LoopVideo
+            name="sphere"
+            className="h-full w-full object-cover"
+            style={{
+              maskImage: "radial-gradient(circle at 50% 50%, #000 48%, transparent 72%)",
+              WebkitMaskImage: "radial-gradient(circle at 50% 50%, #000 48%, transparent 72%)",
+            }}
+          />
+        </div>
+
+        <div className="relative grid items-center gap-6 px-6 py-14 sm:px-12 sm:py-16 lg:min-h-[30rem] lg:grid-cols-[1.25fr_1fr] lg:px-16 lg:py-20">
           <div className="relative z-10">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] opacity-75">{cta.eyebrow}</p>
             <h2 className="display mt-4 text-4xl sm:text-5xl lg:text-[3.8rem]">
               <Lines lines={cta.title} />
             </h2>
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed opacity-85">{cta.body}</p>
+            <p className="mt-5 max-w-md font-mono text-[13px] leading-[1.75] opacity-85">{cta.body}</p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <a
                 href={cta.primary.href}
@@ -352,18 +403,27 @@ export function CtaBand() {
                 </span>
               </a>
               <span className="hidden h-6 w-px bg-current opacity-30 sm:block" />
-              <span className="text-sm opacity-80">{cta.note}</span>
+              <span className="font-mono text-[12px] opacity-80">{cta.note}</span>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
-            <Sphere />
-            <ul className="absolute top-0 right-0 hidden text-right font-mono text-[10px] uppercase leading-[1.8] tracking-[0.16em] opacity-75 xl:block">
-              {cta.side.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
+          <div className="relative -mx-6 aspect-square sm:mx-auto sm:w-80 lg:hidden">
+            <LoopVideo
+              name="sphere"
+              className="h-full w-full object-cover"
+              style={{
+                maskImage: "radial-gradient(circle at 50% 50%, #000 48%, transparent 70%)",
+                WebkitMaskImage: "radial-gradient(circle at 50% 50%, #000 48%, transparent 70%)",
+              }}
+            />
           </div>
+
+          <ul className="absolute top-14 right-12 z-10 hidden text-right font-mono text-[10px] uppercase leading-[1.8] tracking-[0.16em] opacity-75 xl:block">
+            {cta.side.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+            <li aria-hidden className="mt-6 ml-auto h-px w-24 bg-current opacity-60" />
+          </ul>
         </div>
       </Reveal>
     </section>
