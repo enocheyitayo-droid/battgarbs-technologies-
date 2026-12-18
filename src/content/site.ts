@@ -70,9 +70,9 @@ export type Venture = {
 
 export const portfolio = {
   eyebrow: "Our portfolio",
-  title: ["Two ventures,", "one standard."],
+  title: ["Technology at the core", "of every venture."],
   lead:
-    "Each portfolio company operates independently under the ownership and oversight of Batt Technologies Nigeria Limited.",
+    "Batt Technologies is a technology company. We build and back businesses that put technology to work for their customers, from data-driven financial intelligence to bespoke tailoring in Berlin. Each portfolio company keeps its own brand and team, with our technology, governance and support behind it.",
   ventures: [
     {
       index: "01",

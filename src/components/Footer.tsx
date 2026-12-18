@@ -1,6 +1,5 @@
 import { company, nav } from "@/content/site";
 import { Mark } from "./Header";
-import { LoopVideo } from "./LoopVideo";
 
 export function Footer() {
   const links = [
@@ -12,20 +11,8 @@ export function Footer() {
   return (
     <footer className="relative mt-5 px-3 pb-3 sm:px-5 sm:pb-5">
       <div className="relative mx-auto max-w-[88rem] overflow-hidden rounded-[2rem]">
-        {/* Dunes loop behind the footer card */}
-        <div className="absolute inset-0">
-          <LoopVideo
-            name="dunes"
-            className="h-full w-full object-cover object-bottom"
-            style={{
-              maskImage: "linear-gradient(180deg, transparent 0%, #000 22%)",
-              WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 22%)",
-            }}
-          />
-        </div>
-
-        <div className="relative px-3 pt-3 pb-40 sm:px-5 sm:pt-5 sm:pb-64 lg:pb-80">
-          <div className="rounded-[1.5rem] border border-white/60 bg-paper/80 px-6 py-6 backdrop-blur-md sm:px-8">
+        <div className="relative">
+          <div className="rounded-[2rem] border border-line bg-paper px-6 py-8 sm:px-10">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <a href="#top" className="flex items-center gap-2.5">
                 <Mark />

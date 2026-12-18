@@ -1,6 +1,7 @@
-import { about, company, cta, hero, portfolio, stats, type Venture } from "@/content/site";
+import { about, cta, hero, portfolio, stats, type Venture } from "@/content/site";
 import { Reveal } from "./Reveal";
 import { LoopVideo } from "./LoopVideo";
+import { RollingSphere } from "./RollingSphere";
 import { Arrow } from "./Header";
 
 function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -28,7 +29,7 @@ export function Hero() {
       <Reveal
         delay={0.15}
         y={0}
-        className="pointer-events-none relative mx-auto -mb-4 aspect-[16/9] w-full max-w-none lg:absolute lg:top-28 lg:right-[-5%] lg:mb-0 lg:w-[66%] lg:translate-x-0"
+        className="pointer-events-none absolute top-[10.25rem] right-[-12%] aspect-[16/9] w-[60%] sm:top-36 sm:right-[-10%] sm:w-[72%] lg:top-28 lg:right-[-5%] lg:w-[66%]"
       >
         <LoopVideo
           name="hero"
@@ -54,7 +55,7 @@ export function Hero() {
             </Eyebrow>
           </Reveal>
           <Reveal delay={0.08}>
-            <h1 className="display mt-6 text-[2.9rem] sm:text-6xl lg:text-[5.1rem]">
+            <h1 className="display relative z-10 mt-6 text-[2.7rem] sm:text-6xl lg:text-[5.1rem]">
               <Lines lines={hero.title} />
             </h1>
           </Reveal>
@@ -204,11 +205,7 @@ export function Portfolio() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1}>
-          <Structure />
-        </Reveal>
-
-        <div className="relative mt-10 grid gap-5 lg:grid-cols-3 lg:gap-12">
+        <div className="relative mt-14 grid gap-5 lg:grid-cols-3 lg:gap-12">
           {/* connector line between cards on desktop */}
           <div aria-hidden className="pointer-events-none absolute top-1/2 right-[8%] left-[8%] hidden h-px border-t border-dashed border-ink/25 lg:block" />
           {portfolio.ventures.map((v, i) => (
@@ -287,35 +284,6 @@ function PlusIcon() {
   );
 }
 
-/** Simple corporate structure chart: parent → subsidiaries. */
-function Structure() {
-  return (
-    <div className="mt-14 rounded-3xl border border-line bg-paper p-6 sm:p-8" aria-label="Group structure">
-      <div className="flex flex-col items-center">
-        <p className="eyebrow mb-3">Group structure</p>
-        <div className="flex items-center gap-3 rounded-2xl bg-ink px-5 py-3 text-paper">
-          <span className="h-2 w-2 rounded-full bg-accent" />
-          <span className="text-sm font-semibold sm:text-base">{company.legalName}</span>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60 sm:inline">Parent</span>
-        </div>
-        <div aria-hidden className="h-6 w-px bg-ink/30" />
-        <div aria-hidden className="h-px w-[min(100%,28rem)] bg-ink/30 max-sm:hidden" />
-        <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-8">
-          {portfolio.ventures.map((v) => (
-            <div key={v.name} className="flex flex-col items-center">
-              <div aria-hidden className="h-5 w-px bg-ink/30 max-sm:hidden" />
-              <div className="w-full rounded-2xl border border-line bg-cream px-4 py-3 text-center">
-                <p className="text-sm font-semibold">{v.name}</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">Subsidiary · {v.sector}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ───────────────────────── Stats / Why us ───────────────────────── */
 
 export function Stats() {
@@ -373,16 +341,8 @@ export function CtaBand() {
         className="relative mx-auto max-w-[88rem] overflow-hidden rounded-[2rem] text-[#140d05]"
         style={{ background: "linear-gradient(180deg, #ce7929 0%, #d8832e 50%, #eca13d 100%)" }}
       >
-        {/* Sphere loop: square video pinned right, edges feathered into the band */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden aspect-square lg:block">
-          <LoopVideo
-            name="sphere"
-            className="h-full w-full object-cover"
-            style={{
-              maskImage: "radial-gradient(circle at 50% 50%, #000 48%, transparent 72%)",
-              WebkitMaskImage: "radial-gradient(circle at 50% 50%, #000 48%, transparent 72%)",
-            }}
-          />
+        <div className="pointer-events-none absolute inset-y-0 right-[4%] hidden aspect-square py-6 lg:block">
+          <RollingSphere className="h-full w-auto" />
         </div>
 
         <div className="relative grid items-center gap-6 px-6 py-14 sm:px-12 sm:py-16 lg:min-h-[30rem] lg:grid-cols-[1.25fr_1fr] lg:px-16 lg:py-20">
@@ -407,15 +367,8 @@ export function CtaBand() {
             </div>
           </div>
 
-          <div className="relative -mx-6 aspect-square sm:mx-auto sm:w-80 lg:hidden">
-            <LoopVideo
-              name="sphere"
-              className="h-full w-full object-cover"
-              style={{
-                maskImage: "radial-gradient(circle at 50% 50%, #000 48%, transparent 70%)",
-                WebkitMaskImage: "radial-gradient(circle at 50% 50%, #000 48%, transparent 70%)",
-              }}
-            />
+          <div className="relative mx-auto w-full max-w-xs lg:hidden">
+            <RollingSphere />
           </div>
 
           <ul className="absolute top-14 right-12 z-10 hidden text-right font-mono text-[10px] uppercase leading-[1.8] tracking-[0.16em] opacity-75 xl:block">
